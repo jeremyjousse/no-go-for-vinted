@@ -1,33 +1,37 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
-  import { loadSettings, saveSettings, type Settings } from './lib/settings'
+  import { onMount } from 'svelte';
+  import { loadSettings, saveSettings, type Settings } from './lib/settings';
 
-  let settings = $state<Settings | null>(null)
-  let error = $state('')
+  let settings = $state<Settings | null>(null);
+  let error = $state('');
 
   onMount(() => {
-    void loadSettings().then((loaded) => { settings = loaded }).catch((cause: unknown) => {
-      console.error('NoGo: failed to load settings', cause)
-      error = 'Unable to load settings. Check the extension and try again.'
-    })
-  })
+    void loadSettings()
+      .then((loaded) => {
+        settings = loaded;
+      })
+      .catch((cause: unknown) => {
+        console.error('NoGo: failed to load settings', cause);
+        error = 'Unable to load settings. Check the extension and try again.';
+      });
+  });
 
   async function toggle(): Promise<void> {
-    if (!settings) return
-    const updated = { ...settings, enabled: !settings.enabled }
+    if (!settings) return;
+    const updated = { ...settings, enabled: !settings.enabled };
     try {
-      await saveSettings(updated)
-      settings = updated
-      error = ''
+      await saveSettings(updated);
+      settings = updated;
+      error = '';
     } catch (cause: unknown) {
-      console.error('NoGo: failed to save settings', cause)
-      error = 'Unable to save settings. Please try again.'
+      console.error('NoGo: failed to save settings', cause);
+      error = 'Unable to save settings. Please try again.';
     }
   }
 
   function openOptions(): void {
     if (chrome?.runtime?.openOptionsPage) {
-      void chrome.runtime.openOptionsPage()
+      void chrome.runtime.openOptionsPage();
     }
   }
 </script>
@@ -42,7 +46,13 @@
   </header>
 
   {#if settings}
-    <button class="status" class:off={!settings.enabled} onclick={toggle} type="button" aria-pressed={settings.enabled}>
+    <button
+      class="status"
+      class:off={!settings.enabled}
+      onclick={toggle}
+      type="button"
+      aria-pressed={settings.enabled}
+    >
       <span class="dot"></span>
       <span>
         <strong>{settings.enabled ? 'Protection active' : 'Protection paused'}</strong>

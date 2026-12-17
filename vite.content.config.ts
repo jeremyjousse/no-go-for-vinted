@@ -1,8 +1,8 @@
-import { defineConfig } from 'vite'
-import { resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vite';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = fileURLToPath(new URL('.', import.meta.url))
+const root = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
   publicDir: false,
@@ -12,7 +12,7 @@ export default defineConfig({
       entry: resolve(root, 'src/content.ts'),
       formats: ['iife'],
       name: 'NoGoContent',
-      fileName: () => 'content.js',
-    },
-  },
-})
+      fileName: () => 'content.js'
+    }
+  }
+});
