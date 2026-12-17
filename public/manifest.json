@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "NoGo for Vinted",
+  "version": "0.1.0",
+  "description": "Human-confirmed safeguards for Vinted sellers.",
+  "permissions": ["storage", "clipboardWrite"],
+  "icons": { "128": "logo.png" },
+  "host_permissions": [
+    "*://*.vinted.fr/*",
+    "*://*.vinted.be/*",
+    "*://*.vinted.nl/*",
+    "*://*.vinted.de/*",
+    "*://*.vinted.es/*",
+    "*://*.vinted.it/*",
+    "*://*.vinted.lt/*",
+    "*://*.vinted.pl/*",
+    "*://*.vinted.pt/*",
+    "*://*.vinted.cz/*",
+    "*://*.vinted.se/*",
+    "*://*.vinted.fi/*",
+    "*://*.vinted.com/*"
+  ],
+  "action": {
+    "default_title": "NoGo for Vinted",
+    "default_icon": { "128": "logo.png" },
+    "default_popup": "index.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.vinted.fr/*",
+        "*://*.vinted.be/*",
+        "*://*.vinted.nl/*",
+        "*://*.vinted.de/*",
+        "*://*.vinted.es/*",
+        "*://*.vinted.it/*",
+        "*://*.vinted.lt/*",
+        "*://*.vinted.pl/*",
+        "*://*.vinted.pt/*",
+        "*://*.vinted.cz/*",
+        "*://*.vinted.se/*",
+        "*://*.vinted.fi/*",
+        "*://*.vinted.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
