@@ -1,0 +1,65 @@
+[tools]
+node = "lts"
+rumdl = "latest"
+
+[tasks.dev]
+description = "Start the development server"
+run = "npm run dev"
+
+[tasks.preview]
+description = "Preview the built extension pages"
+run = "npm run preview"
+
+[tasks.build]
+description = "Build the Chrome extension"
+run = "npm run build"
+
+[tasks.check]
+description = "Check Svelte and TypeScript types"
+alias = "typecheck"
+run = "npm run check"
+
+[tasks."lint:web"]
+description = "Lint frontend code"
+run = "npm run lint"
+
+[tasks."lint:md"]
+description = "Lint Markdown"
+run = "rumdl check ."
+
+[tasks.lint]
+description = "Lint code and documentation"
+depends = ["lint:web", "lint:md"]
+
+[tasks."format:web"]
+description = "Format frontend code"
+run = "npm run format"
+
+[tasks."format:md"]
+description = "Format Markdown"
+run = "rumdl fmt ."
+
+[tasks.format]
+description = "Format code and documentation"
+depends = ["format:web", "format:md"]
+
+[tasks."format:web:check"]
+description = "Check frontend formatting"
+run = "npm run format:check"
+
+[tasks."format:md:check"]
+description = "Check Markdown formatting"
+run = "rumdl fmt --check ."
+
+[tasks."format:check"]
+description = "Check code and documentation formatting"
+depends = ["format:web:check", "format:md:check"]
+
+[tasks.test]
+description = "Test the built extension"
+depends = ["build"]
+run = "npm run test:unit"
+
+[tasks.verify]
+description = "Check formatting, lint, types, build, and tests"
+depends = ["format:check", "lint", "check", "test"]
