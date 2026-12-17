@@ -1,0 +1,9 @@
+{
+  "useTabs": false,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "printWidth": 100,
+  "sortPackageJson": false,
+  "svelte": {},
+  "ignorePatterns": ["**/*.md", "**/node_modules/**", "**/dist/**", "package-lock.json"]
+}

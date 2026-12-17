@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "categories": { "correctness": "error" },
+  "env": { "builtin": true, "browser": true, "node": true, "svelte": true },
+  "ignorePatterns": ["**/dist/**", "**/node_modules/**"],
+  "overrides": [{ "files": ["**/*.svelte", "**/*.svelte.ts"], "rules": { "prefer-const": "off" } }]
+}

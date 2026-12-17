@@ -4,13 +4,19 @@ Chrome Manifest V3 extension that helps Vinted sellers detect missing listing sa
 
 ## Development
 
+Install mise and use it to install the configured tools:
+
 ```bash
+mise install
 npm install
-npm run dev
-npm run verify
+mise run dev
+mise run verify
 ```
 
-1. Run `npm run build`.
+Use `mise run lint`, `mise run check`, and `mise run test` to run individual checks.
+Run `mise run format` to format files, or `mise run format:check` to check formatting.
+
+1. Run `mise run build`.
 2. Open `chrome://extensions` and enable developer mode.
 3. Load `dist/` as an unpacked extension.
 4. After each build, reload the extension in `chrome://extensions`.

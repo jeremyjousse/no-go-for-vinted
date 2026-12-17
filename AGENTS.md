@@ -17,8 +17,11 @@
 ## Quality Commands
 
 ```bash
-npm run check
-npm run test
-npm run build
-npm run verify
+mise run verify
+mise run lint
+mise run format:check
+mise run format
+mise run check
+mise run test
+mise run build
 ```
